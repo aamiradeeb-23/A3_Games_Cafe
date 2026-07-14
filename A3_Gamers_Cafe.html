@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A3 Gamers Cafe</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Inter,sans-serif;
+background:#080511;
+color:#fff;
+overflow-x:hidden;
+}
+body:before{
+content:"";
+position:fixed;inset:0;
+background:
+radial-gradient(circle at 20% 20%,rgba(168,85,247,.35),transparent 35%),
+radial-gradient(circle at 80% 30%,rgba(139,92,246,.25),transparent 30%),
+radial-gradient(circle at 50% 90%,rgba(236,72,153,.18),transparent 30%);
+filter:blur(20px);
+z-index:-1;
+}
+header{
+position:fixed;top:0;width:100%;
+display:flex;justify-content:space-between;align-items:center;
+padding:18px 8%;
+backdrop-filter:blur(16px);
+background:rgba(10,8,20,.55);
+border-bottom:1px solid rgba(168,85,247,.2);
+}
+.logo{font-family:Orbitron;font-size:1.5rem;font-weight:900;color:#d8b4fe}
+nav a{color:#ddd;text-decoration:none;margin-left:22px}
+.hero{
+min-height:100vh;
+display:flex;align-items:center;justify-content:center;
+text-align:center;padding:120px 20px 60px;
+}
+.badge{
+display:inline-block;padding:8px 16px;border-radius:999px;
+background:rgba(168,85,247,.15);
+border:1px solid rgba(168,85,247,.35);
+color:#d8b4fe;margin-bottom:20px;
+}
+h1{
+font-family:Orbitron;
+font-size:clamp(3rem,8vw,5.5rem);
+line-height:1.05;
+text-shadow:0 0 25px rgba(168,85,247,.55);
+}
+.sub{max-width:720px;margin:25px auto;color:#d1d5db;font-size:1.15rem;line-height:1.8}
+.btns{margin-top:35px}
+.btn{
+display:inline-block;
+padding:15px 30px;
+margin:10px;
+border-radius:14px;
+text-decoration:none;
+font-weight:700;
+transition:.3s;
+}
+.primary{
+background:linear-gradient(90deg,#7c3aed,#a855f7);
+color:#fff;
+box-shadow:0 0 35px rgba(168,85,247,.55);
+}
+.secondary{
+border:1px solid rgba(255,255,255,.2);
+color:#fff;
+}
+.btn:hover{transform:translateY(-4px) scale(1.03)}
+section{padding:90px 8%}
+h2{
+font-family:Orbitron;
+margin-bottom:35px;
+font-size:2.2rem;
+text-align:center;
+}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:24px;
+}
+.card{
+background:rgba(255,255,255,.05);
+border:1px solid rgba(168,85,247,.18);
+border-radius:22px;
+padding:28px;
+backdrop-filter:blur(14px);
+transition:.3s;
+}
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 0 30px rgba(168,85,247,.35);
+}
+.price{font-size:2rem;color:#d8b4fe;margin:15px 0}
+form{
+max-width:700px;margin:auto;
+display:grid;gap:16px;
+}
+input,select{
+padding:16px;
+background:#161127;
+border:1px solid #32204d;
+color:white;
+border-radius:12px;
+}
+button{
+padding:16px;
+border:none;
+border-radius:12px;
+background:linear-gradient(90deg,#7c3aed,#a855f7);
+color:white;
+font-size:1rem;
+font-weight:700;
+cursor:pointer;
+}
+footer{
+padding:35px;
+text-align:center;
+color:#aaa;
+border-top:1px solid rgba(255,255,255,.08)
+}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">🎮 A3 Gamers Cafe</div>
+<nav>
+<a href="#">Home</a>
+<a href="#gaming">Gaming</a>
+<a href="#pricing">Pricing</a>
+<a href="#booking">Book</a>
+</nav>
+</header>
+
+<section class="hero">
+<div>
+<div class="badge">🔥 Hyderabad's Premium Gaming Lounge</div>
+<h1>PLAY.<br>COMPETE.<br>CONQUER.</h1>
+<p class="sub">
+Experience high-performance Gaming PCs, PlayStation 5, RGB ambience,
+comfortable gaming chairs and lightning-fast internet.
+</p>
+<div class="btns">
+<a class="btn primary" href="#booking">Reserve Your Setup</a>
+<a class="btn secondary" href="#pricing">View Pricing</a>
+</div>
+</div>
+</section>
+
+<section id="gaming">
+<h2>Gaming Experience</h2>
+<div class="grid">
+<div class="card"><h3>🖥 RTX Gaming PCs</h3><p>High FPS competitive gaming.</p></div>
+<div class="card"><h3>🎮 PlayStation 5</h3><p>Latest AAA titles & multiplayer.</p></div>
+<div class="card"><h3>⚡ Ultra Fast Internet</h3><p>Low latency online gaming.</p></div>
+<div class="card"><h3>🪑 Premium Setup</h3><p>RGB atmosphere with comfortable seating.</p></div>
+</div>
+</section>
+
+<section id="pricing">
+<h2>Pricing</h2>
+<div class="grid">
+<div class="card"><h3>Gaming PC</h3><div class="price">₹80/hr</div></div>
+<div class="card"><h3>PlayStation 5</h3><div class="price">₹150/hr</div></div>
+<div class="card"><h3>Night Pack</h3><div class="price">₹499</div></div>
+</div>
+</section>
+
+<section id="booking">
+<h2>Reserve Your Setup</h2>
+<form onsubmit="book(event)">
+<input placeholder="Your Name" required>
+<input placeholder="Mobile Number" required>
+<select><option>Gaming PC</option><option>PlayStation 5</option></select>
+<input type="date" required>
+<input type="time" required>
+<button>Book Now</button>
+</form>
+</section>
+
+<footer>
+© 2026 A3 Gamers Cafe • Built with ❤️
+</footer>
+
+<script>
+function book(e){
+e.preventDefault();
+alert("Booking request received! We will contact you shortly.");
+}
+</script>
+</body>
+</html>
